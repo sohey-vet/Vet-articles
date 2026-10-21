@@ -5,7 +5,7 @@
 <head>
     <meta charset="utf-8"/>
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-    <meta content="猫伝染性腹膜炎（FIP）の最新治療。GS-441524による治療成功率84.6%。日本での入手方法、用量、治療期間。" name="description"/>
+    <meta content="猫伝染性腹膜炎（FIP）の最新治療。ABCD 2026ガイドライン更新版に基づくGS-441524・レムデシビル・モルヌピラビルの用量、6週間も選択肢とする治療期間、中止判断とモニタリング、規制上の位置づけ。" name="description"/>
     <title>FIP（猫伝染性腹膜炎）─ 抗ウイルス薬時代の治療 | VetEvidence</title>
     <link href="../../assets/style.css?v=20260710v1" rel="stylesheet"/>
 </head>
@@ -23,12 +23,13 @@
         <h4>ナビゲーション</h4>
         <a href="/articles/">🏠 トップ</a>
         <a href="#conclusion">🎯 結論</a>
-        <a href="#section-0">🎯 結論（30秒で読める）</a>
         <a href="#section-1">⚡ 昔の常識 vs 今のエビデンス</a>
-        <a href="#section-2">🔬 FIPを疑うための診断補助カットオフ値</a>
-        <a href="#section-3">📖 2大抗ウイルス薬の比較と特徴</a>
-        <a href="#section-4">🗺️ ️ 臨床アクション表 ─ FIP治療成功...</a>
-        <a href="#section-5">📖 成功率と再発率のまとめ</a>
+        <a href="#section-2">🔬 FIPを疑うための診断補助の目安（2022 AAFP/EveryCat 診断ガイドライン 表4）</a>
+        <a href="#section-3">⚖️ 規制上の位置づけ（原著§1・§4）</a>
+        <a href="#section-4">📖 主要3剤の比較と特徴</a>
+        <a href="#section-5">🗺️ 臨床アクション表 ─ FIP治療成功のための要点</a>
+        <a href="#section-6">📈 予後とモニタリングの目安</a>
+        <a href="#section-7">📖 成功率と治療期間のまとめ</a>
         <a href="#owner-tips">🗣️ 飼い主説明</a>
         <a href="#refs">📚 参照論文</a>
         <h4>情報ソース</h4>
@@ -40,11 +41,11 @@
             <div class="tags" style="margin-bottom:8px;"><a class="tag tag--primary" href="/articles/?tag=%E6%84%9F%E6%9F%93%E7%97%87">感染症</a><a class="tag tag--primary" href="/articles/?tag=%E7%8C%AB">猫</a><a class="tag tag--primary" href="/articles/?tag=FIP">FIP</a><a class="tag tag--primary" href="/articles/?tag=%E3%82%A6%E3%82%A4%E3%83%AB%E3%82%B9">ウイルス</a></div>
             <h1 style="font-size: 1.3rem;">🦠 FIP（猫伝染性腹膜炎）─ 抗ウイルス薬時代の治療</h1>
             <p class="subtitle" style="font-size: 0.85rem; margin-top: 4px;">
-                かつて不治の病とされたFIP。GS-441524の登場で治療成功率84.6%の時代へ。
+                かつて不治の病とされたFIP。経口GS-441524の登場で、報告ベースの治療成功率80〜100%の時代へ。
             </p>
             <div class="meta-bar" style="padding: 8px 0 0; margin: 0; gap: 12px;">
-                <div class="meta-item"><span class="icon">📄</span><span>参照論文3本</span></div>
-                <div class="meta-item"><span class="icon">🔄</span><span>2026年9月更新</span></div>
+                <div class="meta-item"><span class="icon">📄</span><span>参照論文4本</span></div>
+                <div class="meta-item"><span class="icon">🔄</span><span>2026年10月更新</span></div>
             </div>
         </header>
         <!-- ===== 表示モード切替 ===== -->
@@ -61,8 +62,8 @@
             <div class="bottom-line" style="margin-top:0;padding:var(--space-md) var(--space-lg);">
                 <h3 style="font-size:0.95rem;">🎯 結論</h3>
                 <div style="font-size:0.88rem;">
-                    <p><strong>「FIP＝不治の病」の常識は過去のものとなりました。</strong>
-現在はGS-441524やモルヌピラビル（Molnupiravir）を用いた抗ウイルス療法により、<strong>80〜90%近い猫で治癒と長期生存が可能</strong>です。治療成功の鍵は、「ウイルスの潜む場所（眼・神経）に合わせた用量設計」と「体重増加に伴う正確な投薬量の増量」です。</p>
+<p><strong>「FIP＝不治の病」の常識は過去のものとなりました。</strong> 現在は経口GS-441524を第一選択とする抗ウイルス療法により、 <strong>報告ベースで80〜100%の猫で治療が成功</strong> しています（研究の対象集団により幅があり、迅速に治療を始めた場合にしばしば90%を超えるとされます）。治療成功の鍵は、「経口GS-441524の早期開始」「体重増加に合わせた投薬量の再計算」「迅速な支持療法」、そして「検査で正常化を確認してから中止すること」です。欧州のガイドラインである2026年のABCD（欧州猫疾病諮問委員会）更新版では、 <strong>15 mg/kg 1日1回・6週間（42日）</strong> がしばしば非常に有効とされ、6週間という短い治療期間が選択肢として示されました。歴史的に用いられてきた84日間（12週間）を否定するものではなく、反応が迅速・顕著でない場合は12週間まで続ける専門家もいます。</p>
+<blockquote><p>🔄 <strong>旧版からの主な訂正（2026年10月）</strong> : 旧版にあった、途中中断による薬剤耐性ウイルスの発生、プロトコル完遂後の再発率5〜10%、モルヌピラビル 30 mg/kg 1日1回の用量、血清総蛋白 &gt; 7.8 g/dL の診断補助カットオフ値とA/G比の解釈の強さは、根拠を確認できなかったため削除または修正しました。治療期間（84日間が基本 → 6週間も選択肢）、成功率（約84% → 報告により80〜100%）、ステロイドの位置づけ（初期の併用 → 適応を絞った併用）、GS-441524の用量（皮下注射の用量を削除し、経口の用量に整理）は、ABCD 2026更新版に合わせて更新しました。</p></blockquote>
 <hr />
                 </div>
             </div>
@@ -71,7 +72,7 @@
             <div class="card" style="margin-top:var(--space-md);">
                 <h3 style="font-size:0.95rem;margin-bottom:8px;">⚡ 昔の常識 vs 今のエビデンス</h3>
                 <div style="overflow-x:auto;">
-                    <table class="comparison-table" style="margin:0 0 12px;">
+<table class="comparison-table" style="margin:0 0 12px;">
 <thead>
 <tr>
 <th style="text-align: left;">❌ 旧来の常識</th>
@@ -81,15 +82,15 @@
 <tbody>
 <tr>
 <td style="text-align: left;">FIPと診断されたら、緩和ケアか安楽死を選ぶしかない</td>
-<td style="text-align: left;"><strong>抗ウイルス薬（GS-441524, モルヌピラビル）</strong>により、多くの猫が「治癒」を獲得できる疾患へと変化した。</td>
+<td style="text-align: left;"><strong>ABCDでは経口GS-441524が第一選択</strong> 。経口投与できない重症例は <strong>レムデシビル静注で開始し、可能になり次第経口へ切替</strong> 。原著はFIPを「治療可能で、しばしば治癒可能（frequently curable）」な疾患と位置づけている。</td>
 </tr>
 <tr>
 <td style="text-align: left;">ドライタイプや神経症状が出たFIPは助からない</td>
-<td style="text-align: left;">眼や神経へ移行したFIPウイルスには、<strong>血液脳関門/血液眼関門を突破するための「高用量投与」</strong>で対応可能。</td>
+<td style="text-align: left;"><strong>GS-441524 15 mg/kg 1日1回は、神経型を含む全病型の多くの猫で有効</strong> とされる（一部は著者の私信による症例）。眼・神経症状例では高用量（ <strong>20 mg/kg 1日1回</strong> または <strong>10 mg/kg 1日2回</strong> ）を用いる施設もある。</td>
 </tr>
 <tr>
 <td style="text-align: left;">治療期間は必ず84日間（12週間）必要である</td>
-<td style="text-align: left;">滲出型の初期・順調な症例では、<strong>42日間（6週間）への治療期間短縮</strong>も可能とする研究結果（2024年）が出ている。</td>
+<td style="text-align: left;">84日間は「歴史的に用いられてきた」期間。滲出型の猫40頭を対象としたランダム化比較試験で <strong>42日間（6週間）は84日間と同等に有効（生存95%）</strong> 。神経型を含む300頭超でも42日間で治療成功（前向き2施設研究。公表済みは100頭で、残りは著者の私信＝未発表データ）。6週間は選択肢の一つで、反応が遅い場合に12週間まで続ける専門家もいる。</td>
 </tr>
 </tbody>
 </table>
@@ -98,91 +99,135 @@
             </div>
         </div>
         <!-- ===== PREMIUM ZONE ===== -->
-        <!-- 📊 FIPを疑うための診断補助カットオフ値 -->
+        <!-- 📊 FIPを疑うための診断補助の目安（2022 AAFP/EveryCat 診断ガイドライン 表4） -->
         <div id="section-2">
             <div class="accordion">
                 <button class="accordion-trigger">
-                    <span class="trigger-left"><span class="trigger-icon">🔬</span><span>📊 FIPを疑うための診断補助カットオフ値</span></span>
+                    <span class="trigger-left"><span class="trigger-icon">🔬</span><span>📊 FIPを疑うための診断補助の目安（2022 AAFP/EveryCat 診断ガイドライン 表4）</span></span>
                     <span class="chevron">▼</span>
                 </button>
                 <div class="accordion-content">
                     <div class="accordion-body premium-content">
-                        <table class="comparison-table" style="margin:0 0 12px;">
+<table class="comparison-table" style="margin:0 0 12px;">
 <thead>
 <tr>
-<th style="text-align: left;">検査項目</th>
-<th style="text-align: left;">カットオフ値</th>
-<th style="text-align: left;">臨床的意義</th>
+<th style="text-align: left;">検査</th>
+<th style="text-align: left;">FIPで典型的な所見</th>
+<th style="text-align: left;">目安</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><strong>血清総蛋白</strong></td>
-<td style="text-align: left;"><strong>&gt; 7.8 g/dL</strong></td>
-<td style="text-align: left;">高TP＋高グロブリンの組み合わせでFIPを強く示唆</td>
+<td style="text-align: left;"><strong>血清生化学</strong></td>
+<td style="text-align: left;">高グロブリン血症、低アルブミン血症、高ビリルビン血症、低A/G比</td>
+<td style="text-align: left;">A/G比 <strong>&lt; 0.4</strong> でFIPの可能性が <strong>わずかに上がり</strong> 、 <strong>&gt; 0.6</strong> で <strong>わずかに下がる</strong></td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>A/G比</strong></td>
-<td style="text-align: left;"><strong>&lt; 0.4</strong> で強く示唆、<strong>&lt; 0.6</strong> で疑い</td>
-<td style="text-align: left;">FIP鑑別の最も有用な指標の一つ</td>
+<td style="text-align: left;"><strong>血清AGP（α1酸性糖蛋白）</strong></td>
+<td style="text-align: left;">中等度〜顕著な上昇</td>
+<td style="text-align: left;"><strong>&gt; 1.5 g/L</strong> で可能性が中等度に上がり、 <strong>&gt; 3.0 g/L</strong> で大きく上がる。 <strong>&lt; 1.5 g/L</strong> でわずかに下がる</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>SAA（血清アミロイドA）</strong></td>
-<td style="text-align: left;">高値</td>
-<td style="text-align: left;">炎症マーカーとして治療効果のモニタリングにも使用</td>
+<td style="text-align: left;"><strong>滲出液（蛋白・A/G比）</strong></td>
+<td style="text-align: left;">高蛋白、低A/G比</td>
+<td style="text-align: left;">A/G比 <strong>&lt; 0.4</strong> で可能性が中等度に上がり、 <strong>&gt; 0.8</strong> でわずかに下がる</td>
 </tr>
 </tbody>
 </table>
+<blockquote><p>表の目安は、それぞれの所見がFIPの可能性をどの程度動かすかを示したもので、ほかの所見と組み合わせて判断します。参照論文1は、滲出液を用いた検査は一般に血液を用いた検査より陽性的中率がはるかに高いとしています。</p></blockquote>
+<blockquote><p>FIPが非常に疑わしい猫（ABCD FIP Diagnostic Toolなどに沿った評価のうえで）では、重症で検査を受けられない、検査ができない、費用の制約がある、あるいは結果待ちの間などに、確定診断を待たずに抗ウイルス薬を開始する「試験的（診断的）治療」も選択肢とされています。迅速で持続的な反応は、FIPの診断を支持する材料になります。</p></blockquote>
 <hr />
                     </div>
                     <div class="premium-lock"><span class="lock-icon">🔒</span>この先の詳細解説は <a href="https://note.com/pawmedical_jp" target="_blank" rel="noopener">PawMedicalのNote</a> で発信しています</div>
                 </div>
             </div>
-        </div><!-- 💊 2大抗ウイルス薬の比較と特徴 -->
+        </div>
+        <!-- 規制上の位置づけ（原著§1・§4） -->
         <div id="section-3">
             <div class="accordion">
                 <button class="accordion-trigger">
-                    <span class="trigger-left"><span class="trigger-icon">📖</span><span>💊 2大抗ウイルス薬の比較と特徴</span></span>
+                    <span class="trigger-left"><span class="trigger-icon">⚖️</span><span>規制上の位置づけ（原著§1・§4）</span></span>
                     <span class="chevron">▼</span>
                 </button>
                 <div class="accordion-content">
                     <div class="accordion-body premium-content">
-                        <h3>1️⃣ GS-441524</h3>
+<ul>
+<li><strong>承認</strong>: これらの抗ウイルス薬は、いずれも猫用医薬品として承認されていない。合法的に入手できるかは国によって異なり、獣医療用の調剤製剤が利用できる国、人用の薬（レムデシビル、モルヌピラビル）が利用できる国、飼い主が自ら（しばしば違法に）入手している国がある、と原著は記載している。</li>
+<li><strong>非正規品</strong>: 規制を受けていない製剤は、有効成分の品質・含量が不明で大きくばらつくため、「投与した用量」の解釈が難しいと原著は注意している。以下の用量は、原著が文献から整理した記載である。</li>
+<li><strong>支持療法</strong>: 規制外の製剤について、獣医師は地域の規制により処方・投与ができないことが多いが、獣医師による支持療法は通常認められており、強く推奨されている。飼い主が違法に入手した薬を使っている猫にも福祉の観点から支持療法を行うことが重要であり、違法な薬の入手・投与に獣医師が関与していないことを診療録に記録することが推奨されている。</li>
+<li><strong>日本での扱い</strong>: 国内の制度上の扱いについて、本記事は判断を示さない。</li>
+</ul>
+<hr />
+                    </div>
+                    <div class="premium-lock"><span class="lock-icon">🔒</span>この先の詳細解説は <a href="https://note.com/pawmedical_jp" target="_blank" rel="noopener">PawMedicalのNote</a> で発信しています</div>
+                </div>
+            </div>
+        </div>
+        <!-- 💊 主要3剤の比較と特徴 -->
+        <div id="section-4">
+            <div class="accordion">
+                <button class="accordion-trigger">
+                    <span class="trigger-left"><span class="trigger-icon">📖</span><span>💊 主要3剤の比較と特徴</span></span>
+                    <span class="chevron">▼</span>
+                </button>
+                <div class="accordion-content">
+                    <div class="accordion-body premium-content">
+<h3>1️⃣ GS-441524（第一選択・経口）</h3>
+<table class="comparison-table" style="margin:0 0 12px;">
+<thead>
+<tr>
+<th style="text-align: left;">状況</th>
+<th style="text-align: left;">用量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>標準（滲出型に限らず全病型の多くの猫）</strong></td>
+<td style="text-align: left;"><strong>15 mg/kg</strong> 1日1回 経口</td>
+</tr>
+<tr>
+<td style="text-align: left;">眼・神経症状があり高用量を選ぶ場合</td>
+<td style="text-align: left;"><strong>20 mg/kg</strong> 1日1回 または <strong>10 mg/kg</strong> 1日2回 経口</td>
+</tr>
+<tr>
+<td style="text-align: left;">低用量で反応が不十分な場合</td>
+<td style="text-align: left;">最大 <strong>15 mg/kg</strong> 1日2回 経口</td>
+</tr>
+<tr>
+<td style="text-align: left;">2週で滲出液が十分に減らない場合、または臨床徴候・血液検査値が正常化しない場合</td>
+<td style="text-align: left;"><strong>5 mg/kg/日の増量</strong> を検討（期間の延長も）</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>成功率</strong>: 報告により <strong>80〜100%</strong> 。90%を超える研究も複数ある（90〜91%、94%、95%、100%）。※一部の研究は瀕死・最重症の猫を除外しており、報告された生存率に影響した可能性がある（原著 表1の記載）。</li>
+<li><strong>投与</strong>: 理想は空腹時（食事の30分以上前）。嘔吐予防に少量のおやつ・食事と一緒に与えることも可。</li>
+<li><strong>皮下注射</strong>: 初期の研究で用いられたが、疼痛や合併症（皮膚潰瘍など）を伴うことが多かった。現在は経口製剤が入手でき、非常に有効で、皮下注射より安価で忍容性が高いことが多いとされる。</li>
+</ul>
+<h3>2️⃣ レムデシビル（重症例の導入・注射）</h3>
 <table class="comparison-table" style="margin:0 0 12px;">
 <thead>
 <tr>
 <th style="text-align: left;">投与経路</th>
-<th style="text-align: left;">病型</th>
 <th style="text-align: left;">用量</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><strong>注射（皮下）</strong></td>
-<td style="text-align: left;">通常のウェット/ドライ型</td>
-<td style="text-align: left;"><strong>5〜10 mg/kg</strong> 1日1回</td>
+<td style="text-align: left;"><strong>注射（主に静注・導入）</strong></td>
+<td style="text-align: left;">報告により幅がある： <strong>6〜20 mg/kg</strong> 1日1回、 <strong>15〜30 mg/kg</strong> 1日1回、または <strong>15 mg/kg</strong> 1日1回（眼・神経症状があれば <strong>20 mg/kg</strong> ）。静注は30分〜2時間かけて投与</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>注射（皮下）</strong></td>
-<td style="text-align: left;">神経型/眼型</td>
-<td style="text-align: left;"><strong>8〜10 mg/kg</strong> 1日1回</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>経口</strong></td>
-<td style="text-align: left;">通常のウェット/ドライ型</td>
-<td style="text-align: left;"><strong>10〜15 mg/kg</strong> 1日1回</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>経口</strong></td>
-<td style="text-align: left;">神経型/眼型</td>
-<td style="text-align: left;"><strong>15 mg/kg 以上</strong> 1日1回</td>
+<td style="text-align: left;"><strong>経口（合法な調剤品がある国）</strong></td>
+<td style="text-align: left;">滲出型で <strong>25〜30 mg/kg</strong> 1日1回</td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li><strong>成功率</strong>: 全体で約84%。</li>
+<li><strong>位置づけ</strong>: GS-441524のプロドラッグ。重度神経症状や消化管吸収低下が疑われ <strong>経口薬に耐えられない重症例の初期</strong> に静注し、 <strong>可能になり次第経口GS-441524へ切替</strong> 。皮下注射は疼痛を伴うため静注が望ましいとされる。</li>
+<li><strong>成績</strong>: レムデシビル注射（静注が望ましいが皮下注も含む）で導入し、できれば経口GS-441524へ移行したプロトコルで、 <strong>6か月生存86%</strong> （滲出型・非滲出型の28頭）。</li>
 </ul>
-<h3>2️⃣ モルヌピラビル (Molnupiravir)</h3>
+<h3>3️⃣ モルヌピラビル (Molnupiravir)</h3>
 <table class="comparison-table" style="margin:0 0 12px;">
 <thead>
 <tr>
@@ -192,38 +237,35 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;">通常</td>
+<td style="text-align: left;">眼・神経症状なし（滲出型など）</td>
 <td style="text-align: left;"><strong>10〜15 mg/kg</strong> を <strong>1日2回</strong> 経口</td>
 </tr>
 <tr>
-<td style="text-align: left;">代替プロトコル</td>
-<td style="text-align: left;"><strong>30 mg/kg</strong> 1日1回</td>
-</tr>
-<tr>
-<td style="text-align: left;">眼/神経症状あり</td>
-<td style="text-align: left;"><strong>20 mg/kg</strong> を 1日2回</td>
+<td style="text-align: left;">眼・神経症状あり</td>
+<td style="text-align: left;">最大 <strong>20 mg/kg</strong> を 1日2回 経口</td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li><strong>成功率</strong>: 78%〜90%以上。</li>
-<li><strong>注意</strong>: 半減期の関係上、<strong>「1日2回投与」</strong>が基本。</li>
+<li><strong>成績</strong>: 第一選択として <strong>72〜91%</strong> （ABCD本文。参照論文3では単独療法の治癒率72%〔13/18〕）。参照論文3では、GS-441524またはレムデシビルで開始し中央値7日でモルヌピラビルへ切り替えた群で治癒率 <strong>86%（25/29）</strong> 、先行治療後の再発例へのレスキューとして <strong>100%（7/7）</strong> 。</li>
+<li><strong>注意</strong>: 常に <strong>「1日2回投与」</strong> 。反応がGS-441524より遅い可能性があり、好中球減少などの有害事象や変異原性の懸念があるため、 <strong>入手できるならGS-441524を優先</strong> とされる。取り扱いは手袋着用。治療期間は未確立だが、研究では通常84日間。</li>
 </ul>
 <hr />
                     </div>
                     <div class="premium-lock"><span class="lock-icon">🔒</span>この先の詳細解説は <a href="https://note.com/pawmedical_jp" target="_blank" rel="noopener">PawMedicalのNote</a> で発信しています</div>
                 </div>
             </div>
-        </div><!-- 🗺️ 臨床アクション表 ─ FIP治療成功のための要点 -->
-        <div id="section-4">
+        </div>
+        <!-- 💡 臨床アクション表 ─ FIP治療成功のための要点 -->
+        <div id="section-5">
             <div class="accordion">
                 <button class="accordion-trigger">
-                    <span class="trigger-left"><span class="trigger-icon">🗺️</span><span>🗺️ 臨床アクション表 ─ FIP治療成功のための要点</span></span>
+                    <span class="trigger-left"><span class="trigger-icon">🗺️</span><span>💡 臨床アクション表 ─ FIP治療成功のための要点</span></span>
                     <span class="chevron">▼</span>
                 </button>
                 <div class="accordion-content">
                     <div class="accordion-body premium-content">
-                        <table class="comparison-table" style="margin:0 0 12px;">
+<table class="comparison-table" style="margin:0 0 12px;">
 <thead>
 <tr>
 <th style="text-align: left;">鉄則</th>
@@ -233,24 +275,34 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><strong>① 用量は「症状の最も重い場所」に合わせる</strong></td>
-<td style="text-align: left;">眼の混濁や神経症状があれば<strong>高用量</strong>からスタート。</td>
-<td style="text-align: left;">用量不足はウイルスの耐性化と再燃の最大の原因。</td>
+<td style="text-align: left;"><strong>① 経口GS-441524で早く始める</strong></td>
+<td style="text-align: left;"><strong>15 mg/kg 1日1回</strong> で開始。眼・神経症状例では高用量も選択肢。経口不可の重症例はレムデシビル静注から。</td>
+<td style="text-align: left;">開始の遅れ。重症例では治療開始後48時間を乗り切れるかが予後を分ける。</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>② 体重増加に合わせて薬の量を増やす</strong></td>
-<td style="text-align: left;"><strong>毎週必ず体重を測り、mg/kgの計算をやり直す</strong>。</td>
-<td style="text-align: left;">相対的な「用量不足」に陥り再燃する。</td>
+<td style="text-align: left;"><strong>1〜2週ごとに体重を測り、mg/kgの計算をやり直す</strong> 。</td>
+<td style="text-align: left;">相対的な「用量不足」は再発と関連しうる。</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>③ 治療期間は12週間（84日間）が基本</strong></td>
-<td style="text-align: left;">途中中断は耐性ウイルスを生む。</td>
-<td style="text-align: left;">プロトコル完遂後の再発率は <strong>5〜10%</strong>。途中中断は再発率を大幅に上昇させる。</td>
+<td style="text-align: left;"><strong>③ 期間は6週間（42日）も選択肢。正常化を確かめて止める</strong></td>
+<td style="text-align: left;">中止前に臨床徴候・血液検査・AGPの正常化を確認。 <strong>少なくとも1〜2週あけてAGPが連続2回正常</strong> であれば、中止判断の目安の一つになる（原著の表現は「励みになる」「回復を確認しうる」）。42日の時点でも軽度のリンパ球増多・高グロブリン血症が残ることがある。反応が迅速・顕著でない場合は12週間まで続ける専門家もいる。</td>
+<td style="text-align: left;">正常化を確認しないままの中止。</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>④ 初期の炎症にはステロイド併用</strong></td>
-<td style="text-align: left;"><strong>プレドニゾロン 1〜2 mg/kg/day</strong> を数日間併用し漸減。</td>
-<td style="text-align: left;">長期併用は免疫抑制によりウイルスクリアランスを妨げる。</td>
+<td style="text-align: left;"><strong>④ ステロイドは適応を絞って併用</strong></td>
+<td style="text-align: left;">重度の神経症状に <strong>プレドニゾロン 1 mg/kg/日</strong> （抗炎症量）を治療初期に短期。FIP関連IMHA（免疫介在性溶血性貧血）には、 <strong>血液寄生性マイコプラズマ感染をできれば除外したうえで</strong> <strong>1〜2 mg/kg/日</strong> （免疫抑制量。1 mg/kg 1日1回の低用量から始め、反応後に漸減する記載もある）。ぶどう膜炎には点眼。</td>
+<td style="text-align: left;">他の治療（rfIFN〔猫組換えインターフェロン-ω〕など）と併用した場合に予後不良と関連するとの示唆がある。抗ウイルス薬との併用は、上記のような状況では有用とされる。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>⑤ 48時間・2週・以後月1回で評価</strong></td>
+<td style="text-align: left;">48時間後に投薬状況を確認。2週で滲出液を評価（超音波または腹囲）し、血液検査は2週後、以後月1回が理想。</td>
+<td style="text-align: left;">2週で滲出液が減らなければ、増量・診断の見直し・製剤の確認を。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>⑥ 支持療法は迅速に</strong></td>
+<td style="text-align: left;">鎮痛、制吐、呼吸困難を伴う胸水の排液（腹水は呼吸障害時のみ）、発作には抗けいれん薬、心筋炎・IMHAの治療。</td>
+<td style="text-align: left;">重症例の回復は迅速な支持療法に大きく左右される。</td>
 </tr>
 </tbody>
 </table>
@@ -259,16 +311,62 @@
                     <div class="premium-lock"><span class="lock-icon">🔒</span>この先の詳細解説は <a href="https://note.com/pawmedical_jp" target="_blank" rel="noopener">PawMedicalのNote</a> で発信しています</div>
                 </div>
             </div>
-        </div><!-- 📊 成功率と再発率のまとめ -->
-        <div id="section-5">
+        </div>
+        <!-- 予後とモニタリングの目安 -->
+        <div id="section-6">
             <div class="accordion">
                 <button class="accordion-trigger">
-                    <span class="trigger-left"><span class="trigger-icon">📖</span><span>📊 成功率と再発率のまとめ</span></span>
+                    <span class="trigger-left"><span class="trigger-icon">📈</span><span>予後とモニタリングの目安</span></span>
                     <span class="chevron">▼</span>
                 </button>
                 <div class="accordion-content">
                     <div class="accordion-body premium-content">
-                        <table class="comparison-table" style="margin:0 0 12px;">
+<table class="comparison-table" style="margin:0 0 12px;">
+<thead>
+<tr>
+<th style="text-align: left;">項目</th>
+<th style="text-align: left;">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">予後不良因子</td>
+<td style="text-align: left;">高ビリルビン、LDH（乳酸脱水素酵素）高値、敗血症、低血糖、黄疸・発熱・貧血・血小板減少</td>
+</tr>
+<tr>
+<td style="text-align: left;">予後良好因子</td>
+<td style="text-align: left;"><strong>治療開始後48時間の生存</strong> （ある研究では48時間生存例の96%が回復）、AGP正常化</td>
+</tr>
+<tr>
+<td style="text-align: left;">AGPの推移</td>
+<td style="text-align: left;">開始2日は上昇しうるが、その後低下し <strong>14〜28日で通常正常化</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">SAA（血清アミロイドA）の推移</td>
+<td style="text-align: left;">有効な治療でAGPより速く低下し、 <strong>多くは7日以内に正常化</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">治療後の所見</td>
+<td style="text-align: left;">腹腔リンパ節腫大の残存・軽度リンパ球増多は <strong>再発を意味しない</strong> 。神経症状の残存もしばしば静的で再発とは関連しないが、進行する場合は水頭症などを鑑別する（治療成功から1年以上後に進行性水頭症を認めた報告がある）。FCoV（猫コロナウイルス）抗体価は経過観察に有用でない</td>
+</tr>
+</tbody>
+</table>
+<hr />
+                    </div>
+                    <div class="premium-lock"><span class="lock-icon">🔒</span>この先の詳細解説は <a href="https://note.com/pawmedical_jp" target="_blank" rel="noopener">PawMedicalのNote</a> で発信しています</div>
+                </div>
+            </div>
+        </div>
+        <!-- 📊 成功率と治療期間のまとめ -->
+        <div id="section-7">
+            <div class="accordion">
+                <button class="accordion-trigger">
+                    <span class="trigger-left"><span class="trigger-icon">📖</span><span>📊 成功率と治療期間のまとめ</span></span>
+                    <span class="chevron">▼</span>
+                </button>
+                <div class="accordion-content">
+                    <div class="accordion-body premium-content">
+<table class="comparison-table" style="margin:0 0 12px;">
 <thead>
 <tr>
 <th style="text-align: left;">項目</th>
@@ -277,50 +375,27 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;">抗ウイルス薬使用時の<strong>治癒・寛解率</strong></td>
-<td style="text-align: left;"><strong>80〜90%以上</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">12週間プロトコル完遂後の<strong>再発率</strong></td>
-<td style="text-align: left;"><strong>5〜10%</strong></td>
-</tr>
-<tr>
 <td style="text-align: left;">GS-441524の成功率</td>
-<td style="text-align: left;">約 <strong>84%</strong></td>
+<td style="text-align: left;"><strong>80〜100%</strong> （迅速に治療した場合しばしば90%超。重症例を除外した研究もある）</td>
 </tr>
 <tr>
-<td style="text-align: left;">モルヌピラビルの成功率</td>
-<td style="text-align: left;"><strong>78〜90%以上</strong></td>
+<td style="text-align: left;">GS-441524 42日間（RCT・滲出型40頭）</td>
+<td style="text-align: left;">84日間と同等、 <strong>生存95%</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">レムデシビル注射（主に静注、皮下注を含む）→経口GS-441524</td>
+<td style="text-align: left;"><strong>6か月生存86%</strong> （28頭）</td>
+</tr>
+<tr>
+<td style="text-align: left;">モルヌピラビルの成績</td>
+<td style="text-align: left;">第一選択 <strong>72〜91%</strong> ／早期切り替え <strong>86%</strong> ／再発例へのレスキュー <strong>100%（7/7）</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">長期の注意点</td>
+<td style="text-align: left;">GS-441524治療成功後2年以内の大細胞性リンパ腫 <strong>4/202頭（2%）</strong> 。一般の猫で予想される発生より多いとされる</td>
 </tr>
 </tbody>
 </table>
-<hr />
-<div id="owner-tips">
-  <div class="accordion">
-    <button class="accordion-trigger">
-        <span class="trigger-left"><span class="trigger-icon">🗣️</span><span>飼い主への説明ガイド</span></span>
-        <span class="chevron">▼</span>
-    </button>
-    <div class="accordion-content">
-        <div class="accordion-body premium-content">
-            <div class="owner-tip" style="margin-top:0;">
-                <h4>Q. 「薬がとても高額だと聞きました。途中でやめるとどうなりますか？」</h4>
-                <div class="speech-bubble">「FIPの抗ウイルス薬は、ウイルスを完全に叩き切るまで基本は84日間連続投与が必要です。途中でやめると薬に対する『耐性』を持った強いウイルスとして再発してしまう危険が高いです。費用面も含め、最後まで続けられる治療プランを一緒に考えましょう。」</div>
-            </div>
-            <div class="owner-tip">
-                <h4>Q. 「FIPは治る病気になったと聞きましたが、本当ですか？」</h4>
-                <div class="speech-bubble">「はい、本当です。適切に治療すれば80〜90%の猫ちゃんが治癒できるようになりました。正しい用量で最後まで投薬を続けることが絶対条件です。治療完了後の再発率は5〜10%程度に抑えられます。」</div>
-            </div>
-            <div class="owner-tip">
-                <h4>Q. 「目がおかしい（濁っている）のですが、それもFIPのせいですか？」</h4>
-                <div class="speech-bubble">「はい、FIPのウイルスは眼や脳にも入り込むことがあります。通常よりも高い用量のお薬が必要になりますが、適切に治療すれば回復が期待できます。」</div>
-            </div>
-        </div>
-        <div class="premium-lock"><span class="lock-icon">🔒</span>この先の詳細解説は <a href="https://note.com/pawmedical_jp" target="_blank" rel="noopener">PawMedicalのNote</a> で発信しています</div>
-    </div>
-  </div>
-</div>
-
 <hr />
                     </div>
                     <div class="premium-lock"><span class="lock-icon">🔒</span>この先の詳細解説は <a href="https://note.com/pawmedical_jp" target="_blank" rel="noopener">PawMedicalのNote</a> で発信しています</div>
@@ -328,20 +403,45 @@
             </div>
         </div>
         <!-- 飼い主説明 -->
-        
+        <div id="owner-tips">
+            <div class="accordion">
+                <button class="accordion-trigger">
+                    <span class="trigger-left"><span class="trigger-icon">🗣️</span><span>飼い主への説明ガイド</span></span>
+                    <span class="chevron">▼</span>
+                </button>
+                <div class="accordion-content">
+                    <div class="accordion-body premium-content">
+                        <div class="owner-tip" style="margin-top:0;">
+                            <h4>Q. 「薬がとても高額だと聞きました。途中でやめるとどうなりますか？」</h4>
+                            <div class="speech-bubble">「最近の研究では、6週間（42日）の治療でも12週間と同じくらい良い結果が出ていて、短い期間で終えられる猫もいます。ただし、止めてよいかどうかは日数ではなく、血液検査で正常に戻ったことを確かめてから決めます。量が足りなかったり自己判断で止めたりすると再発につながることがあるので、費用面も含め、最後まで続けられる治療プランを一緒に考えましょう。」</div>
+                        </div>
+                        <div class="owner-tip">
+                            <h4>Q. 「FIPは治る病気になったと聞きましたが、本当ですか？」</h4>
+                            <div class="speech-bubble">「治療で助かる猫が多くなったのは本当です。報告では8割から10割近くの猫が治療に成功していて、早く治療を始めた場合には9割を超える成績も多く出ています。ただし研究ごとに幅があり、重い状態で見つかった猫ほど厳しいのも事実です。正しい用量で、検査で確認できるまで投薬を続けることが大切です。」</div>
+                        </div>
+                        <div class="owner-tip">
+                            <h4>Q. 「目がおかしい（濁っている）のですが、それもFIPのせいですか？」</h4>
+                            <div class="speech-bubble">「はい、FIPは目や脳・神経にも病変をつくることがあります。その場合は薬の量を上げることがありますが、目の炎症は治療を始めて1週間以内に良くなり始め、数週間かけて落ち着くことが多いです。」</div>
+                        </div>
+                    </div>
+                    <div class="premium-lock"><span class="lock-icon">🔒</span>この先の詳細解説は <a href="https://note.com/pawmedical_jp" target="_blank" rel="noopener">PawMedicalのNote</a> で発信しています</div>
+                </div>
+            </div>
+        </div>
         <!-- 参照論文 -->
         <div id="refs">
   <div class="accordion">
     <button class="accordion-trigger">
-        <span class="trigger-left"><span class="trigger-icon">📚</span><span>参照論文（3本）</span></span>
+        <span class="trigger-left"><span class="trigger-icon">📚</span><span>参照論文（4本）</span></span>
         <span class="chevron">▼</span>
     </button>
     <div class="accordion-content">
         <div class="accordion-body premium-content">
             <ol style="padding-left:20px;font-size:0.82rem;color:var(--color-text-secondary);">
-                <li>Thayer V, Gogolski S, Felten S, et al. 2022 AAFP/EveryCat Feline Infectious Peritonitis Diagnosis Guidelines. <em>J Feline Med Surg</em> 2022;24(9):905-933.</li>
-                <li>Zuzzi-Krebitz AM, Buchta K, Bergmann M, et al. Short Treatment of 42 Days with Oral GS-441524 Results in Equal Efficacy as the Recommended 84-Day Treatment in Cats Suffering from Feline Infectious Peritonitis with Effusion. <em>Viruses</em>, 2024;16(7):1144.</li>
-                <li>Clark TM, Coggins SJ, Korman R, et al. Treatment of feline infectious peritonitis in cats with molnupiravir: clinical observations and outcomes for 54 cases. <em>Aust Vet J</em> 2025;103(6):339-353.</li>
+                <li>Thayer V, Gogolski S, Felten S, et al. 2022 AAFP/EveryCat Feline Infectious Peritonitis Diagnosis Guidelines. <em>J Feline Med Surg</em> 2022;24(9):905-933. doi:10.1177/1098612X221118761</li>
+                <li>Zuzzi-Krebitz AM, Buchta K, Bergmann M, et al. Short Treatment of 42 Days with Oral GS-441524 Results in Equal Efficacy as the Recommended 84-Day Treatment in Cats Suffering from Feline Infectious Peritonitis with Effusion—A Prospective Randomized Controlled Study. <em>Viruses</em> 2024;16(7):1144. doi:10.3390/v16071144</li>
+                <li>Clark TM, Coggins SJ, Korman R, et al. Treatment of feline infectious peritonitis in cats with molnupiravir: clinical observations and outcomes for 54 cases. <em>Aust Vet J</em> 2025;103(6):339-353. doi:10.1111/avj.13433</li>
+                <li>Tasker S, Spiri AM, Hartmann K, et al. Update on Treatment of Feline Infectious Peritonitis: European Advisory Board on Cat Diseases (ABCD) Guidelines. <em>Viruses</em> 2026;18(4):452. doi:10.3390/v18040452</li>
             </ol>
         </div>
     </div>
