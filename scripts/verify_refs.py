@@ -12,7 +12,8 @@ verify_refs.py — 参照文献の照合ゲート（PubMed ＋ Crossref ＋ 確�
     入らなかった。そのため「教科書に存在しない章」「存在しないガイドライン」が素通りした。
     改修後は「対象外」という合格区分は無い。PubMed / Crossref で照合できない文献は、
     確認済み台帳（scripts/refs_ledger.csv）に載っているときだけ合格。載っていなければ不合格。
-    書籍は台帳に「章」と「頁」まで記録されていなければ合格にしない。
+    章を名指しする書籍参照は、台帳に「章」と「頁」まで記録されていなければ合格にしない。
+    章を名指ししない書籍全体の引用は、台帳に書名・版・出版社・年があれば合格（警告つき。2026-11-16 追加）。
 
 使い方:
     python scripts/verify_refs.py topics/救急/DIC_診断と治療.html
@@ -20,9 +21,18 @@ verify_refs.py — 参照文献の照合ゲート（PubMed ＋ Crossref ＋ 確�
     python scripts/verify_refs.py --all --dry-run          # 通信せず抽出・分類・台帳の有無だけ
     python scripts/verify_refs.py <記事> --pmid-cache .refcache.json
 
+モード:
+    厳格（既定）       記事の全参照を検査し、1件でも不合格があれば止める。新規記事は必ずこれ。
+    --changed-only    既存記事の部分訂正専用。基準（git HEAD の同じ記事、または --base の元ファイル）と比べて
+                      追加・変更された参照だけを不合格判定の対象にする。変更していない参照の不合格は
+                      「既存の不合格（未対応）」として件数つきで必ず表示し、0件でない限り全件合格とは表示しない。
+                      参照番号の振り直し・空白や記号だけの差は「変更なし」、書誌の語が1つでも違えば「変更」。
+
 判定（verdict 列）:
     OK          PubMed または Crossref で実在が確認でき、タイトル・誌名・年・巻号頁が一致 … 合格
     台帳OK      PubMed/Crossref では照合できないが、確認済み台帳に同じ表記で載っている … 合格
+    台帳OK（書籍全体） 章を名指ししない書籍全体の引用で、台帳に書名・版・出版社・年の確認記録がある
+                … 合格（ただし「書籍全体の引用（章・頁の特定を推奨）」の警告として必ず一覧に出す）
     合成疑い     記事のタイトルに一致する論文が無い（巻号頁が実在論文と一致する場合は★最重症）… 不合格
     書誌誤り     論文は実在するが、誌名/年/巻号頁/著者/題のいずれかが誤り … 不合格
     不在        どの検索でも候補ゼロ。文献として成立していない … 不合格
@@ -124,7 +134,9 @@ V_LEDGER_BAD = "台帳不備"
 V_LEDGER_DIFF = "台帳表記違い"
 V_RETRY = "要再照合"   # E-utilities 障害で照合できなかった＝未検証。通信失敗を「合成疑い」に化けさせない
 V_OUT = "対象外"       # 旧版の区分名（互換のため定数だけ残す。改修後は判定として返さない）
-PASS_VERDICTS = (V_OK, V_LEDGER)
+V_LEDGER_WHOLE = "台帳OK（書籍全体）"   # 章を名指ししない書籍全体の引用。合格だが警告として必ず一覧に出す
+PASS_VERDICTS = (V_OK, V_LEDGER, V_LEDGER_WHOLE)
+WARN_WHOLE_BOOK = "書籍全体の引用（章・頁の特定を推奨）"
 FAIL_VERDICTS = (V_SYNTH, V_BIB, V_MISSING, V_NOLEDGER, V_LEDGER_BAD, V_LEDGER_DIFF, V_RETRY)
 ALL_VERDICTS = PASS_VERDICTS + FAIL_VERDICTS
 
@@ -150,7 +162,8 @@ NEXT_ACTION = {
 # 判定ロジックを変えたら必ず +1 する。--pmid-cache は版数が違えば読み捨てて空から始める。
 # （2026-09-09: 版数を入れないと、ロジックを直しても旧判定がキャッシュから返って回帰が無意味になる）
 # 3: 2026-11-16 改修（Suppl・発音区別符号・題名候補・Crossref 予備照合・PubMed停止語）
-CACHE_VERSION = 3
+# 4: 2026-11-16 追加改修（英数字の論文番号 e-locator・書籍全体の引用・変更した参照だけ止めるモード）
+CACHE_VERSION = 4
 
 
 class EutilsError(RuntimeError):
@@ -389,6 +402,10 @@ def pages_equal(a: str, b: str) -> bool:
     記事の論文番号（1144）が DOI 末尾の論文番号と一致するかで比べる（2026-11-16）。"""
     a, b = nfkc(a or ""), nfkc(b or "")
     if b.strip().lower().startswith("doi"):
+        # OUP 等は論文番号が英数字（JVIM 2026 の "aalaf017"）。DOI の末尾がその番号そのものなら一致
+        tok = a.strip().split("-")[0].strip().lower()
+        if len(tok) >= 4 and re.fullmatch(r"[a-z]+\d+", tok) and re.search(r"[/.]" + re.escape(tok) + r"\s*$", b.lower()):
+            return True
         m = re.search(r"(\d+)\s*$", b)
         art = re.match(r"\s*[eE]?(\d+)\s*$", a.split("-")[0])
         if not (m and art):
@@ -674,6 +691,51 @@ def classify(r: Ref):
     if nr:
         return "nonpubmed", nr
     return "article", ""
+
+
+_EDITION_RE = r"\b\d+(?:st|nd|rd|th)\s+ed(?:ition)?\b\.?"
+_PUBLISHER_WORDS = (r"Elsevier|Saunders|Wiley|Blackwell|BSAVA|Mosby|Lea\s*&\s*Febiger|Teton\s+NewMedia|"
+                    r"Springer|CRC\s+Press|Butterworth[- ]Heinemann|Churchill\s+Livingstone|Lippincott|"
+                    r"Williams\s*&\s*Wilkins|Inc|Ltd|Press|Publishing|Publishers|Company|Co")
+_CITY_WORDS = r"St\.?\s*Louis|Philadelphia|Ames|Oxford|Gloucester|Hoboken|Chichester|Quedgeley|Jackson|MO|PA|IA|NJ|UK|USA"
+_TAIL_START_RE = re.compile(
+    rf"(?:^|[\s,.;:]){_EDITION_RE}|[,.;:]\s*(?:{_PUBLISHER_WORDS}|{_CITY_WORDS})\b|[,.;]\s*(?:19|20)\d{{2}}\b",
+    re.IGNORECASE)
+_TAIL_TOKEN_RE = re.compile(
+    rf"{_EDITION_RE}|\b(?:{_PUBLISHER_WORDS}|{_CITY_WORDS})\b|\b(?:19|20)\d{{2}}\b|[\s,.;:/&()\-]+",
+    re.IGNORECASE)
+
+
+def whole_book_title(r: Ref) -> str:
+    """書籍全体の引用（章を名指ししていない）なら書名を返す。章らしきもの・曖昧なものは空文字（＝章ありとして厳しく扱う）。
+
+    条件（すべて満たすときだけ「書籍全体」）:
+      - book に分類され、「In:」「Chapter」「pp」「年:頁」が無い
+      - 先頭の著者/編者の段落を除くと、書名は1段落だけ（『. 』を含まない＝章題＋書名の並びではない）
+      - 書名の後ろが「版・出版社・都市・年・句読点」だけ（括弧書きの注記や章番号などが残れば不可）
+    """
+    if classify(r)[0] != "book":
+        return ""
+    t = squash(nfkc(r.raw))
+    if re.search(r"\bIn:\s|\bChapters?\b|\bCh\.\s*\d|\bpp\.?\s*\d|\bSection\b|(?:19|20)\d{2}\s*:\s*\d", t, re.IGNORECASE):
+        return ""
+    segs = [s for s in re.split(r"\.\s+", t) if s.strip(" ,.;:")]
+    if not segs:
+        return ""
+    first = segs[0].strip(" ,.;:")
+    body = t
+    if AUTHOR_HEAD_RE.match(first) or re.search(r"\bet al\b|\beds?$", first):
+        body = t[len(segs[0]):].lstrip(" .")
+    m = _TAIL_START_RE.search(body)
+    if not m:
+        return ""
+    title = body[:m.start()].strip(" ,.;:")
+    tail = body[m.start():]
+    if not title or len(title.split()) < 2 or re.search(r"\.\s", title):
+        return ""
+    if _TAIL_TOKEN_RE.sub("", tail).strip():
+        return ""
+    return title
 
 
 def is_out_of_scope(r: Ref) -> str:
@@ -1170,8 +1232,10 @@ class Ledger:
             return None
         return self.fingerprint(row) not in self.baseline
 
-    def problems(self, row, need_chapter):
-        """台帳行の不備を返す（空なら合格に使える）。"""
+    def problems(self, row, need_chapter, whole_book=False):
+        """台帳行の不備を返す（空なら合格に使える）。
+        whole_book=True（記事が章を名指ししない書籍全体の引用）のときは、章・頁の代わりに
+        書名・出版社・年（記事に版があれば版も）の確認記録を要求する。"""
         p = []
         if row.get("_invalid"):
             p.append(row["_invalid"])
@@ -1186,7 +1250,13 @@ class Ledger:
             p.append("確認者が無い")
         if not row.get("確認した書誌", "").strip():
             p.append("確認した書誌が無い")
-        if need_chapter or row.get("種別") == "書籍":
+        if whole_book:
+            for f in ("正式名称", "発行団体・出版社", "年"):
+                if not row.get(f, "").strip():
+                    p.append(f"書籍全体の引用だが台帳に{f}が無い")
+            if re.search(_EDITION_RE, row.get("記事の表記", ""), re.IGNORECASE) and not row.get("版", "").strip():
+                p.append("書籍全体の引用だが台帳に版が無い")
+        elif need_chapter or row.get("種別") == "書籍":
             if not row.get("章", "").strip():
                 p.append("書籍の章が無い（書名が実在しても章までは確認されていない）")
             if not row.get("頁", "").strip():
@@ -1282,12 +1352,15 @@ def judge_ref(r: Ref, pub, ledger: Ledger, known_bad: dict):
         if pub.get("slot_conflict"):
             return dict(pub, ledger_id=row.get("ID", ""),
                         note=pub["note"] + f" ※台帳 ID {row.get('ID')} にあるが、巻号頁に別論文が載っている")
-        probs = ledger.problems(row, need_chapter=(kind == "book"))
+        whole = bool(kind == "book" and whole_book_title(r))
+        probs = ledger.problems(row, need_chapter=(kind == "book"), whole_book=whole)
         if probs:
             return dict(_res(V_LEDGER_BAD, note=f"台帳 ID {row.get('ID')} の不備: " + "／".join(probs),
                              source="台帳"), ledger_id=row.get("ID", ""))
-        res = _res(V_LEDGER, note=(f"台帳 ID {row.get('ID')}（{row.get('種別')}・確認 {row.get('確認日')}・"
-                                   f"{row.get('確認者')}）: {row.get('確認URL')}"), source="台帳")
+        res = _res(V_LEDGER_WHOLE if whole else V_LEDGER,
+                   note=((f"{WARN_WHOLE_BOOK}: " if whole else "") +
+                         f"台帳 ID {row.get('ID')}（{row.get('種別')}・確認 {row.get('確認日')}・"
+                         f"{row.get('確認者')}）: {row.get('確認URL')}"), source="台帳")
         res["ledger_new"] = ledger.is_new(row)
         res["ledger_row"] = row
         return dict(res, ledger_id=row.get("ID", ""))
@@ -1296,6 +1369,10 @@ def judge_ref(r: Ref, pub, ledger: Ledger, known_bad: dict):
         return dict(pub, ledger_id="")
 
     near, score = ledger.near(r.raw) if ledger else (None, 0.0)
+    if near is not None and kind == "book" and not whole_book_title(r) and not near.get("章", "").strip():
+        # 章を名指しする参照が、章の無い書籍全体の台帳行に似ているだけ（例: 架空の章＋実在の書名）。
+        # 「台帳の表記に合わせる」と案内すると章の確認を飛ばすことになるので、表記違いにはしない
+        near = None
     if near is not None:
         return dict(_res(V_LEDGER_DIFF, note=(f"台帳 ID {near.get('ID')} に近い（一致度 {score:.2f}）。"
                                               f"台帳の表記: {near.get('記事の表記', '')[:200]}"
@@ -1339,12 +1416,47 @@ def rel(p: Path) -> str:
         return str(p)
 
 
-MARK = {V_OK: "○", V_LEDGER: "○", V_BIB: "△", V_SYNTH: "✖", V_MISSING: "✖",
+MARK = {V_OK: "○", V_LEDGER: "○", V_LEDGER_WHOLE: "○", V_BIB: "△", V_SYNTH: "✖", V_MISSING: "✖",
         V_NOLEDGER: "✖", V_LEDGER_BAD: "✖", V_LEDGER_DIFF: "✖", V_RETRY: "?"}
 
 CSV_FIELDS = ["file", "ref_no", "verdict", "authors", "title", "bib",
               "pmid", "evidence", "note", "raw",
-              "category", "next_action", "ledger_id", "source", "ident_key"]
+              "category", "next_action", "ledger_id", "source", "ident_key", "warning", "changed"]
+
+MODE_CHANGED_BANNER = (
+    "【モード】変更した参照だけ止める（--changed-only）── 既存記事の部分訂正専用。新規記事では使わない"
+    "（新規記事は既定の厳格モード＝記事の全参照を検査）。基準と比べて追加・変更された参照だけを不合格判定の対象にし、"
+    "変更していない参照の不合格は「既存の不合格（未対応）」として件数つきで表示する。")
+
+
+def ref_signature(raw: str) -> str:
+    """参照の同一性（番号の振り直し・空白・記号の差は同じ、語や数字が1つでも違えば別）。"""
+    return ident_norm(raw)
+
+
+def load_base_refs(target: Path, base_arg):
+    """基準版の参照の署名集合を返す。(集合, 説明)。基準が取れなければ (None, 理由)。"""
+    import tempfile
+    if base_arg:
+        bp = Path(base_arg)
+        if not bp.exists():
+            return None, f"基準ファイルが見つかりません: {bp}"
+        return {ref_signature(r.raw) for r in extract(bp)}, f"基準ファイル {bp}"
+    try:
+        relp = target.resolve().relative_to(SITE_ROOT).as_posix()
+    except Exception:
+        return None, "記事がリポジトリの外にあるため git HEAD と比べられない（--base で元ファイルを指定する）"
+    try:
+        cp = subprocess.run(["git", "-C", str(SITE_ROOT), "show", f"HEAD:{relp}"], capture_output=True, timeout=20,
+                            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    except Exception as e:  # noqa: BLE001
+        return None, f"git を実行できない: {e}"
+    if cp.returncode != 0:
+        return set(), "git HEAD に無い（新規記事）── 新規記事は厳格モードを使うこと"
+    with tempfile.TemporaryDirectory() as d:
+        tp = Path(d) / ("base" + target.suffix)
+        tp.write_bytes(cp.stdout)
+        return {ref_signature(r.raw) for r in extract(tp)}, f"git HEAD:{relp}"
 
 
 def main(argv=None):
@@ -1356,17 +1468,30 @@ def main(argv=None):
     ap.add_argument("--pmid-cache", help="照合結果キャッシュJSON（同じ文献を再照合しない。台帳の判定はキャッシュしない）")
     ap.add_argument("--api-key", default=os.environ.get("NCBI_API_KEY"), help="NCBI APIキー（任意）")
     ap.add_argument("--sleep", type=float, default=0.4, help="リクエスト間隔秒（既定0.4=2.5req/s）")
-    ap.add_argument("--quiet-ok", action="store_true", help="OK/台帳OK の明細を出さない（台帳合格の一覧は必ず出す）")
+    ap.add_argument("--quiet-ok", action="store_true", help="OK/台帳OK の明細を出さない（台帳合格・警告の一覧は必ず出す）")
     ap.add_argument("--ledger", default=str(LEDGER_PATH), help="確認済み台帳CSV（既定 scripts/refs_ledger.csv）")
     ap.add_argument("--known-bad", default=str(KNOWN_BAD_PATH),
                     help="既知の不合格リストCSV（PawMedical_HQ 側。無ければ読まない）")
     ap.add_argument("--no-crossref", action="store_true", help="Crossref の予備照合をしない（非推奨）")
+    ap.add_argument("--changed-only", action="store_true",
+                    help="既存記事の部分訂正専用: 基準と比べて追加・変更された参照だけを不合格判定の対象にする（新規記事では使わない）")
+    ap.add_argument("--base", help="--changed-only の基準ファイル（省略時は git HEAD の同じ記事。対象は1本だけ）")
     args = ap.parse_args(argv)
 
+    if args.base and not args.changed_only:
+        print("--base は --changed-only と一緒に使います。", file=sys.stderr)
+        return 2
     targets = collect_targets(args.paths, args.all)
     if not targets:
         print("対象がありません。記事パスを指定するか --all を付けてください。", file=sys.stderr)
         return 2
+    if args.changed_only and args.base and len(targets) != 1:
+        print("--base を指定するときは、対象の記事を1本だけにしてください。", file=sys.stderr)
+        return 2
+    if args.changed_only:
+        print(MODE_CHANGED_BANNER)
+    else:
+        print("【モード】厳格（既定）── 記事の全参照を検査し、1件でも不合格があれば止める。新規記事は必ずこのモード。")
 
     try:
         ledger = load_ledger(Path(args.ledger) if args.ledger else None)
@@ -1398,6 +1523,10 @@ def main(argv=None):
     n_extracted = 0
     missing_refs_files = []
     ledger_hits = []
+    whole_book_warn = []
+    changed_fail = 0
+    existing_fail = []
+    n_changed = 0
 
     try:
         for path in targets:
@@ -1407,23 +1536,36 @@ def main(argv=None):
             refs = [parse_ref(r) for r in extract(path)]
             n_extracted += len(refs)
             print(f"\n=== {rel(path)} ── 参照論文 {len(refs)}件 ===")
+            base_sigs = None
+            if args.changed_only:
+                base_sigs, base_desc = load_base_refs(path, args.base)
+                if base_sigs is None:
+                    print(f"  ✖ 基準を取得できません: {base_desc}", file=sys.stderr)
+                    return 2
+                print(f"  基準: {base_desc}（基準の参照 {len(base_sigs)}件）")
             if not refs:
                 missing_refs_files.append(rel(path))
                 print("  ⚠ 参照論文セクションが空、または抽出できませんでした")
                 continue
 
             for r in refs:
+                changed = True if base_sigs is None else (ref_signature(r.raw) not in base_sigs)
+                if args.changed_only and changed:
+                    n_changed += 1
+                ch_label = "" if not args.changed_only else ("追加・変更" if changed else "変更なし")
                 if args.dry_run:
                     kind, reason = classify(r)
                     led = ledger.exact(r.raw)
                     led_s = "台帳なし"
+                    whole = bool(kind == "book" and whole_book_title(r))
                     if led is not None:
-                        probs = ledger.problems(led, need_chapter=(kind == "book"))
+                        probs = ledger.problems(led, need_chapter=(kind == "book"), whole_book=whole)
                         led_s = f"台帳 ID {led.get('ID')}" + (f"（不備: {'／'.join(probs)}）" if probs else "")
                     print(f"  [{r.num}] 著者: {r.authors or '-'}")
                     print(f"       タイトル: {r.title or '-'}")
                     print(f"       書誌: {r.bib_str() or '-'}")
-                    print(f"       分類: {kind}{(' / ' + reason) if reason else ''} / {led_s}")
+                    print(f"       分類: {kind}{'（書籍全体）' if whole else ''}{(' / ' + reason) if reason else ''}"
+                          f" / {led_s}{(' / ' + ch_label) if ch_label else ''}")
                     rows.append({
                         "file": rel(path), "ref_no": r.num, "verdict": "(dry-run)",
                         "authors": r.authors, "title": r.title, "bib": r.bib_str(),
@@ -1431,6 +1573,7 @@ def main(argv=None):
                         "raw": r.raw, "category": "", "next_action": "",
                         "ledger_id": led.get("ID", "") if led is not None else "",
                         "source": "", "ident_key": ident_key(r.raw),
+                        "warning": WARN_WHOLE_BOOK if whole else "", "changed": ch_label,
                     })
                     continue
 
@@ -1451,14 +1594,22 @@ def main(argv=None):
                 res = judge_ref(r, pub, ledger, known_bad)
                 v = res["verdict"]
                 totals[v] = totals.get(v, 0) + 1
-                if v == V_LEDGER:
+                if v in (V_LEDGER, V_LEDGER_WHOLE):
                     ledger_hits.append((rel(path), r, res))
+                if v == V_LEDGER_WHOLE:
+                    whole_book_warn.append((rel(path), r, res))
+                if v not in PASS_VERDICTS:
+                    if changed:
+                        changed_fail += 1
+                    else:
+                        existing_fail.append((rel(path), r, v))
 
                 if v in PASS_VERDICTS and args.quiet_ok:
                     pass
                 else:
                     tag = "(cache)" if cached else ""
-                    print(f"  {MARK.get(v, '?')} [{r.num}] {v} {tag}")
+                    exist = "【既存の不合格（未対応）】" if (args.changed_only and not changed and v not in PASS_VERDICTS) else ""
+                    print(f"  {MARK.get(v, '?')} [{r.num}] {v} {tag}{exist}{('（' + ch_label + '）') if ch_label else ''}")
                     print(f"       記事: {r.raw[:160]}")
                     if res.get("evidence"):
                         print(f"       照合先: {res['evidence']}")
@@ -1477,6 +1628,8 @@ def main(argv=None):
                     "next_action": "" if v in PASS_VERDICTS else NEXT_ACTION.get(v, ""),
                     "ledger_id": res.get("ledger_id", ""), "source": res.get("source", ""),
                     "ident_key": ident_key(r.raw),
+                    "warning": WARN_WHOLE_BOOK if v == V_LEDGER_WHOLE else "",
+                    "changed": ch_label,
                 })
     finally:
         if cache_path:
@@ -1518,8 +1671,13 @@ def main(argv=None):
         if n_new:
             print("  ★の行は、追記した人が確認URLを開いて照合した記録（報告）があるかを確かめてから commit すること。")
 
+    # 書籍全体の引用は合格だが、警告として必ず一覧に出す
+    print(f"\n⚠ 警告「{WARN_WHOLE_BOOK}」: {len(whole_book_warn)}件（ゲートの不合格件数には入れない）")
+    for fpath, r, res in whole_book_warn:
+        print(f"  {fpath} [{r.num}] {r.raw[:120]}")
+
     print("\n" + "-" * 60)
-    print(f"  合格: OK {totals[V_OK]} / 台帳OK {totals[V_LEDGER]}")
+    print(f"  合格: OK {totals[V_OK]} / 台帳OK {totals[V_LEDGER]} / 台帳OK（書籍全体・警告つき） {totals[V_LEDGER_WHOLE]}")
     print(f"  不合格: 合成疑い {totals[V_SYNTH]} / 書誌誤り {totals[V_BIB]} / 不在 {totals[V_MISSING]} / "
           f"台帳なし {totals[V_NOLEDGER]} / 台帳不備 {totals[V_LEDGER_BAD]} / "
           f"台帳表記違い {totals[V_LEDGER_DIFF]} / 要再照合 {totals[V_RETRY]}")
@@ -1530,12 +1688,29 @@ def main(argv=None):
     if pm:
         print(f"  E-utilities 呼び出し {pm.calls}回" + (f" / Crossref {cr.calls}回" if cr else ""))
 
+    if args.changed_only:
+        print(f"\n  追加・変更された参照: {n_changed}件 / うち不合格 {changed_fail}件")
+        print(f"  既存の不合格（未対応）: {len(existing_fail)}件" +
+              ("（変更していない参照。この訂正では止めないが、残っている）" if existing_fail else ""))
+        for fpath, r, v in existing_fail:
+            print(f"    {fpath} [{r.num}] {v}: {r.raw[:100]}")
+        print("  " + MODE_CHANGED_BANNER.split("──")[0].strip() + " で実行した結果です。")
+        if changed_fail:
+            print(f"\n❌ ゲート不合格（変更した参照だけ止めるモード）: 追加・変更した参照の不合格が {changed_fail}件。")
+            print(f"   台帳に無い文献の確認と追記の手順: {LEDGER_GUIDE}")
+            return 1
+        if existing_fail:
+            print(f"\n⚠ 追加・変更した参照は合格。ただし既存の不合格（未対応）が {len(existing_fail)}件残っており、全件合格ではない。")
+            return 0
+        print("\n✅ 全件合格: 追加・変更した参照も既存の参照も、すべて OK または 台帳OK。")
+        return 0
+
     ng = sum(totals[v] for v in FAIL_VERDICTS)
     if ng:
         print(f"\n❌ ゲート不合格: 不合格の文献が {ng}件。公開（git commit）前に修正すること。")
         print(f"   台帳に無い文献の確認と追記の手順: {LEDGER_GUIDE}")
         return 1
-    print("\n✅ ゲート合格: 全文献が OK または 台帳OK。")
+    print("\n✅ ゲート合格: 全文献が OK または 台帳OK" + (f"（書籍全体の引用の警告 {len(whole_book_warn)}件）" if whole_book_warn else "") + "。")
     return 0
 
 

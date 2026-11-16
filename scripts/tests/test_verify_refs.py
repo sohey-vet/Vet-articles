@@ -345,6 +345,8 @@ class T04_NoNewBlindSpots(unittest.TestCase):
         self.assertFalse(vr.pages_equal("738", "doi: 10.3390/vetsci12080737"))
         self.assertTrue(vr.pages_equal("737", "doi: 10.3390/vetsci12080737"))
         self.assertFalse(vr.pages_equal("", "doi: 10.3390/vetsci12080737"))
+        self.assertTrue(vr.pages_equal("aalaf017", "doi: 10.1093/jvimsj/aalaf017"))    # 英数字の論文番号
+        self.assertFalse(vr.pages_equal("aalaf018", "doi: 10.1093/jvimsj/aalaf017"))
 
     def test_title_candidates_do_not_rescue_fake_title(self):
         real = "Capillary and venous blood compared with arterial blood in the measurement of acid-base and blood gas status of dogs"
@@ -416,21 +418,38 @@ class T05_Ledger(unittest.TestCase):
                 res = vr.judge_ref(r, pub, vr.Ledger([self.row(raw, **kw)]), {})
                 self.assertEqual(res["verdict"], vr.V_LEDGER_BAD, res)
 
-    def test_book_needs_chapter_and_pages(self):
-        r, pub = mkref(BOOK_WHOLE), vr.verify_ref(mkref(BOOK_WHOLE), None, None)
+    def test_book_chapter_needs_chapter_and_pages(self):
+        raw = BOOK_CHAPTER_OK
+        r, pub = mkref(raw), vr.verify_ref(mkref(raw), None, None)
         self.assertEqual(pub["verdict"], vr.V_NOLEDGER)   # 書籍は PubMed を叩かない
-        res = vr.judge_ref(r, pub, vr.Ledger([self.row(BOOK_WHOLE, 種別="書籍")]), {})
-        self.assertEqual(res["verdict"], vr.V_LEDGER_BAD)
+        res = vr.judge_ref(r, pub, vr.Ledger([self.row(raw, 種別="書籍", 正式名称="VAA", 発行団体・出版社="Wiley",
+                                                       年="2015", 版="5版")]), {})
+        self.assertEqual(res["verdict"], vr.V_LEDGER_BAD)    # 章を名指ししているのに台帳に章が無い
         self.assertIn("章", res["note"])
         # 種別を Web と偽っても、記事側が書籍なら章・頁を要求する
-        res = vr.judge_ref(r, pub, vr.Ledger([self.row(BOOK_WHOLE, 種別="Web")]), {})
+        res = vr.judge_ref(r, pub, vr.Ledger([self.row(raw, 種別="Web")]), {})
         self.assertEqual(res["verdict"], vr.V_LEDGER_BAD)
-        res = vr.judge_ref(r, pub, vr.Ledger([self.row(BOOK_WHOLE, 種別="書籍", 章="Shock", 頁="1-5")]), {})
+        res = vr.judge_ref(r, pub, vr.Ledger([self.row(raw, 種別="書籍", 章="Opioids", 頁="207-226")]), {})
         self.assertEqual(res["verdict"], vr.V_LEDGER)
+
+    def test_whole_book_needs_title_publisher_year_edition(self):
+        r, pub = mkref(BOOK_WHOLE), vr.verify_ref(mkref(BOOK_WHOLE), None, None)
+        res = vr.judge_ref(r, pub, vr.Ledger([self.row(BOOK_WHOLE, 種別="書籍")]), {})
+        self.assertEqual(res["verdict"], vr.V_LEDGER_BAD)
+        for f in ("正式名称", "発行団体・出版社", "年", "版"):
+            self.assertIn(f, res["note"])
+        full = dict(種別="書籍", 正式名称="Small Animal Critical Care Medicine", 発行団体・出版社="Elsevier",
+                    年="2023", 版="3版")
+        res = vr.judge_ref(r, pub, vr.Ledger([self.row(BOOK_WHOLE, **full)]), {})
+        self.assertEqual(res["verdict"], vr.V_LEDGER_WHOLE)
+        self.assertIn(vr.V_LEDGER_WHOLE, vr.PASS_VERDICTS)
+        self.assertIn(vr.WARN_WHOLE_BOOK, res["note"])
+        full["版"] = ""
+        self.assertEqual(vr.judge_ref(r, pub, vr.Ledger([self.row(BOOK_WHOLE, **full)]), {})["verdict"], vr.V_LEDGER_BAD)
 
     def test_real_ledger_book_chapter(self):
         self.assertEqual(judge(BOOK_CHAPTER_OK)["verdict"], vr.V_LEDGER)
-        self.assertEqual(judge(BOOK_WHOLE)["verdict"], vr.V_LEDGER_BAD)
+        self.assertEqual(judge(BOOK_WHOLE)["verdict"], vr.V_LEDGER_WHOLE)
 
     def test_near_match_is_notation_diff(self):
         raw = "Example Society. Example Statement on Something important for dogs and cats. 2024."
@@ -459,6 +478,115 @@ class T05_Ledger(unittest.TestCase):
             with self.subTest(row["ID"]):
                 self.assertEqual(row["同定キー"], vr.ident_key(row["記事の表記"]))
                 self.assertTrue(row["確認URL"].startswith("http"))
+
+
+class T07_WholeBookClassification(unittest.TestCase):
+    """書籍全体の引用と、章を名指しする参照の判別。曖昧なものは章あり（厳しい側）に倒す。"""
+
+    WHOLE = [
+        BOOK_WHOLE,
+        "Gelatt KN. Veterinary Ophthalmology. 6th ed. Wiley-Blackwell; 2021.",
+        "Duke-Novakovski T et al, eds. BSAVA Manual of Canine and Feline Anaesthesia and Analgesia , 3rd ed. BSAVA, 2016.",
+        "Tilley LP. Essentials of Canine and Feline Electrocardiography: Interpretation and Treatment. 3rd ed. Lea & Febiger; 1992.",
+        "DiBartola SP, ed. Fluid, Electrolyte, and Acid-Base Disorders in Small Animal Practice. 4th ed. St. Louis: Elsevier Saunders; 2012.",
+        "Landsberg GM, et al. Behavior Problems of the Dog and Cat, 3rd ed. Saunders, 2013.",
+        "Gorrel C. Veterinary Dentistry for the General Practitioner, 2nd ed. Saunders/Elsevier, 2013.",
+    ]
+    NOT_WHOLE = {
+        "In: で章を名指し": BOOK_CHAPTER_OK,
+        "章題が書名の前にある（In: なし）": "Silverstein DC, Hopper K. Trauma. Small Animal Critical Care Medicine. 3rd ed. Elsevier, 2023.",
+        "Chapter: 表記": "Gelatt KN et al. Veterinary Ophthalmology, 6th ed. Wiley-Blackwell , 2021. Chapter: Diseases and Surgery of the Canine Cornea.",
+        "括弧の章番号": "Silverstein DC, Hopper K. Small Animal Critical Care Medicine , 3rd ed. Elsevier; 2022. (Chapter 63-65)",
+        "BSAVA 合成（Chapter:）": "BSAVA Manual of Canine and Feline Anaesthesia and Analgesia, 3rd ed. Chapter: Anaesthesia for specific breeds and conditions. 2016.",
+        "薬剤モノグラフ名": "Plumb DC. Phenobarbital / Potassium Bromide / Levetiracetam / Zonisamide. Plumb's Veterinary Drug Handbook 9th ed, 2018.",
+        "年:頁": "Silverstein DC, Hopper K, eds. Small Animal Critical Care Medicine. 3rd ed. Elsevier; 2023:373-380.",
+        "末尾に注記（曖昧）": "Feldman EC, Nelson RW, Reusch CE, et al. Canine and Feline Endocrinology. 4th ed. Saunders Elsevier. 2015. (インスリノーマ診断と内科・外科管理のゴールドスタンダード)",
+        "pp 表記": "Ettinger SJ, Feldman EC. Textbook of Veterinary Internal Medicine, 8th ed. Elsevier, 2017, pp 1176-1200.",
+        "書名の後ろに章名らしき語": "Ettinger SJ, Feldman EC. Textbook of Veterinary Internal Medicine, 8th ed. Cardiac Arrhythmias. Elsevier, 2017.",
+    }
+
+    def test_whole(self):
+        for raw in self.WHOLE:
+            with self.subTest(raw[:50]):
+                self.assertTrue(vr.whole_book_title(mkref(raw)), raw)
+
+    def test_not_whole(self):
+        for name, raw in self.NOT_WHOLE.items():
+            with self.subTest(name):
+                self.assertEqual(vr.whole_book_title(mkref(raw)), "", raw)
+
+    def test_synth_chapters_never_whole(self):
+        for name, raw in SYNTH_SLIPPED.items():
+            with self.subTest(name):
+                self.assertEqual(vr.whole_book_title(mkref(raw)), "")
+
+
+class T08_ChangedOnlyMode(unittest.TestCase):
+    """変更した参照だけ止めるモード: 番号の振り直し・空白/記号の差は変更なし、書誌の1語でも違えば変更。"""
+
+    BAD = SYNTH_SLIPPED["外傷[1] SACCMに無い章"]
+
+    def write(self, d, name, refs):
+        p = Path(d) / name
+        p.write_text("# t\n\n## 参照論文\n\n" + "\n".join(f"{i}. {x}" for i, x in enumerate(refs, 1)) + "\n",
+                     encoding="utf-8")
+        return p
+
+    def run_main(self, args):
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(io.StringIO()):
+            code = vr.main(args)
+        return code, buf.getvalue()
+
+    def test_signature(self):
+        a = "Jackson BL, Adin DB. Effect of atenolol in cats. J Vet Cardiol 2015;17 Suppl 1:S296-S305."
+        self.assertEqual(vr.ref_signature(a), vr.ref_signature(a.replace(", ", ",  ").replace(".", " .")))
+        self.assertEqual(vr.ref_signature(a), vr.ref_signature(a.replace("–", "-")))
+        self.assertNotEqual(vr.ref_signature(a), vr.ref_signature(a.replace("atenolol", "propranolol")))
+        self.assertNotEqual(vr.ref_signature(a), vr.ref_signature(a.replace("S305", "S306")))
+        self.assertNotEqual(vr.ref_signature(a), vr.ref_signature(a.replace("Effect of", "Effects of")))
+
+    def test_renumber_and_whitespace_are_unchanged(self):
+        with tempfile.TemporaryDirectory() as d:
+            base = self.write(d, "base.md", [FP_STAR, self.BAD])
+            cur = self.write(d, "cur.md", [self.BAD.replace(", ", " , "), "  " + FP_STAR])   # 順番入れ替え・空白
+            code, out = self.run_main([str(cur), "--changed-only", "--base", str(base), "--known-bad", ""])
+            self.assertEqual(code, 0, out)
+            self.assertIn("既存の不合格（未対応）: 1件", out)
+            self.assertNotIn("✅ 全件合格", out)                   # 既存の不合格が残る限り全件合格と言わない
+            self.assertIn("全件合格ではない", out)
+            self.assertIn("既存記事の部分訂正専用", out.splitlines()[0])   # モード名と使ってよい場面が先頭に出る
+
+    def test_one_word_change_is_changed_and_fails(self):
+        with tempfile.TemporaryDirectory() as d:
+            base = self.write(d, "base.md", [FP_STAR, self.BAD.replace("Trauma", "Shock")])
+            cur = self.write(d, "cur.md", [FP_STAR, self.BAD])
+            code, out = self.run_main([str(cur), "--changed-only", "--base", str(base), "--known-bad", ""])
+            self.assertEqual(code, 1, out)
+            self.assertIn("追加・変更された参照: 1件 / うち不合格 1件", out)
+
+    def test_all_clean_says_all_pass(self):
+        with tempfile.TemporaryDirectory() as d:
+            base = self.write(d, "base.md", [self.BAD])
+            cur = self.write(d, "cur.md", [FP_STAR])
+            code, out = self.run_main([str(cur), "--changed-only", "--base", str(base), "--known-bad", ""])
+            self.assertEqual(code, 0, out)
+            self.assertIn("✅ 全件合格", out)
+
+    def test_strict_mode_still_fails_existing(self):
+        with tempfile.TemporaryDirectory() as d:
+            cur = self.write(d, "cur.md", [FP_STAR, self.BAD])
+            code, out = self.run_main([str(cur), "--known-bad", ""])
+            self.assertEqual(code, 1, out)
+            self.assertIn("【モード】厳格", out.splitlines()[0])
+
+    def test_base_requires_changed_only_and_single_target(self):
+        with tempfile.TemporaryDirectory() as d:
+            a = self.write(d, "a.md", [FP_STAR])
+            b = self.write(d, "b.md", [FP_STAR])
+            self.assertEqual(self.run_main([str(a), "--base", str(b)])[0], 2)
+            self.assertEqual(self.run_main([str(a), str(b), "--changed-only", "--base", str(b)])[0], 2)
+            self.assertEqual(self.run_main([str(a), "--changed-only"])[0], 2)   # リポジトリ外で基準なし
 
 
 class T06_RunAndOutput(unittest.TestCase):
