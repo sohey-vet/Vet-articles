@@ -44,81 +44,14 @@
 <div class="free-content" id="timing">
 <div class="card" style="margin-top:var(--space-md);">
 <h3 style="font-size:0.95rem;margin-bottom:8px;">⏱️ 投与タイミング ─ 時系列で理解する</h3>
-<!-- 個別生成図表 -->
-<div class="mermaid-wrapper"><pre class="mermaid">graph TD
-    A["手術開始"] --> B["執刀 30-60分前"]
-    B --> C["初回投与 Cefazolin"]
-    C --> D["術中"]
-    D -->|"90-120分ごと"| E["追加投与"]
-    D -->|"出血量 ＞ 1500mL"| E
-    E --> D
-    D --> F["閉創時"]
-    F --> G["投与中止 原則"]
-    G --> H["清潔手術では術後の継続は通常不要・行う場合も術後24時間以内（ENOVAT 2025）"]
-    H --> I["完了"]</pre></div>
-<table class="comparison-table" style="margin:0;">
-<thead>
-<tr>
-<th>タイミング</th>
-<th>アクション</th>
-<th>詳細</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>執刀 30-60分前</strong></td>
-<td>初回投与</td>
-<td><strong>Cefazolin 20-22 mg/kg IV</strong>（組織内濃度をMIC以上に）</td>
-</tr>
-<tr>
-<td><strong>術中 90-120分ごと</strong></td>
-<td>追加投与</td>
-<td>Cefazolin同用量を再投与（半減期の2倍が目安）</td>
-</tr>
-<tr>
-<td><strong>出血量 &gt; 1,500 mL時</strong></td>
-<td>追加投与</td>
-<td>循環血液量の20-30%以上の出血で血中濃度が希釈される</td>
-</tr>
-<tr>
-<td><strong>閉創時</strong></td>
-<td><strong>中止</strong></td>
-<td>原則ここで終了。清潔手術では術後の継続投与は通常不要。行う場合も術後24時間以内に終える（ENOVAT 2025）</td>
-</tr>
-</tbody>
-</table>
+<div class="premium-lock" style="display:block;"><span class="lock-icon">🔒</span>この先の詳細解説は <a href="https://note.com/pawmedical_jp" target="_blank" rel="noopener">PawMedicalのNote</a> で発信しています</div>
 </div>
 </div>
 <!-- 旧 vs 新 -->
 <div class="free-content">
 <div class="card" style="margin-top:var(--space-md);">
 <h3 style="font-size:0.95rem;margin-bottom:8px;">⚡ 昔の常識 vs 今のエビデンス</h3>
-<table class="comparison-table" style="margin:0;">
-<thead>
-<tr>
-<th>❌ 旧来の慣行</th>
-<th>✅ 現在の推奨</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>すべての手術で抗生剤を投与</td>
-<td>Clean手術では<strong>原則不要</strong>（例外あり）</td>
-</tr>
-<tr>
-<td>術後3-5日間の経口抗生剤処方</td>
-<td>清潔手術では術後の継続投与は<strong>通常不要</strong>。行う場合も術後24時間以内に終える（ENOVAT 2025）</td>
-</tr>
-<tr>
-<td>術後に投与すればOK</td>
-<td><strong>執刀30-60分前の投与が必須</strong>（術後では遅い）</td>
-</tr>
-<tr>
-<td>長時間手術でも1回だけ</td>
-<td><strong>90-120分ごとに追加投与</strong>が必要</td>
-</tr>
-</tbody>
-</table>
+<div class="premium-lock" style="display:block;"><span class="lock-icon">🔒</span>この先の詳細解説は <a href="https://note.com/pawmedical_jp" target="_blank" rel="noopener">PawMedicalのNote</a> で発信しています</div>
 </div>
 </div>
 <hr class="section-divider"/>
@@ -130,128 +63,28 @@
 <!-- アコーディオン: 適応 -->
 <div class="accordion"><button class="accordion-trigger"><span class="trigger-left"><span class="trigger-icon">📋</span><span>適応 ─ どの手術に予防投与が必要か</span></span><span class="chevron">▼</span></button>
 <div class="accordion-content">
-<div class="accordion-body premium-content">
-<h4>創傷分類と抗菌薬適応</h4>
-<table class="comparison-table" style="margin:0 0 12px;">
-<thead>
-<tr>
-<th>分類</th>
-<th>定義</th>
-<th>予防投与</th>
-<th>手術例</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Clean（清潔）</strong></td>
-<td>消化管・呼吸器・泌尿器への侵入なし</td>
-<td><strong>原則不要</strong></td>
-<td>避妊手術、去勢手術、腫瘤切除</td>
-</tr>
-<tr>
-<td colspan="4" style="font-size:0.78rem;color:var(--color-text-muted);">
-                                    ⚠️ <strong>例外</strong>: インプラント使用（骨プレート、人工関節）、手術時間 &gt; 90分 → 予防投与を行う
-                                </td>
-</tr>
-<tr>
-<td><strong>Clean-Contaminated（準清潔）</strong></td>
-<td>消化管・呼吸器・泌尿器への計画的侵入</td>
-<td><strong>推奨</strong></td>
-<td>胃切開、膀胱切開、肺葉切除</td>
-</tr>
-<tr>
-<td><strong>Contaminated（汚染）</strong></td>
-<td>新鮮外傷、消化管内容物の漏出</td>
-<td><strong>推奨</strong></td>
-<td>新鮮開放骨折、腸管穿孔（急性期）</td>
-</tr>
-</tbody>
-</table>
-</div>
+<div class="accordion-body premium-content"></div>
 <div class="premium-lock"><span class="lock-icon">🔒</span>この先の詳細解説は <a href="https://note.com/pawmedical_jp" target="_blank" rel="noopener">PawMedicalのNote</a> で発信しています</div>
 </div>
 </div>
 <!-- アコーディオン: 薬剤選択 -->
 <div class="accordion"><button class="accordion-trigger"><span class="trigger-left"><span class="trigger-icon">💊</span><span>薬剤選択 ─ Cefazolin vs Cefoxitin</span></span><span class="chevron">▼</span></button>
 <div class="accordion-content">
-<div class="accordion-body premium-content">
-<table class="comparison-table" style="margin:0 0 12px;">
-<thead>
-<tr>
-<th>薬剤</th>
-<th>用量（犬・猫）</th>
-<th>スペクトラム</th>
-<th>適応場面</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Cefazolin</strong>（第一世代）</td>
-<td><strong>20-22 mg/kg IV</strong></td>
-<td>グラム陽性球菌（Staphylococcus等）に強い</td>
-<td>一般的な清潔〜準清潔手術の第一選択</td>
-</tr>
-<tr>
-<td><strong>Cefoxitin</strong>（第二世代）</td>
-<td><strong>20-30 mg/kg IV</strong></td>
-<td>嫌気性菌を含むグラム陰性菌もカバー</td>
-<td>消化管手術など嫌気性菌カバーが必要な場合</td>
-</tr>
-</tbody>
-</table>
-<div class="clinical-tip">
-<h4>💡 薬剤選択のポイント</h4>
-<ul>
-<li>SSIの最も一般的な原因菌は<strong>皮膚常在菌（Staphylococcus）</strong>→ Cefazolinで十分</li>
-<li>消化管手術では腸内細菌叢（嫌気性菌含む）のカバーが必要 → Cefoxitinを選択</li>
-<li>「念のため」のフルオロキノロン使用は耐性菌リスクが高く<strong>推奨されない</strong></li>
-</ul>
-</div>
-</div>
+<div class="accordion-body premium-content"></div>
 <div class="premium-lock"><span class="lock-icon">🔒</span>この先の詳細解説は <a href="https://note.com/pawmedical_jp" target="_blank" rel="noopener">PawMedicalのNote</a> で発信しています</div>
 </div>
 </div>
 <!-- アコーディオン: なぜ術後投与は不要か -->
 <div class="accordion"><button class="accordion-trigger"><span class="trigger-left"><span class="trigger-icon">🛑</span><span>なぜ術後の継続投与は不要なのか ─ AMR時代の責任</span></span><span class="chevron">▼</span></button>
 <div class="accordion-content">
-<div class="accordion-body premium-content">
-<h4>エビデンス</h4>
-<ul>
-<li>術後の抗菌薬継続投与は、周術期投与のみと比較して<strong>SSI予防効果に有意差がないことが複数の研究で示されている</strong></li>
-<li>不必要な術後投与は<strong>有害事象（下痢、嘔吐、肝毒性）</strong>や<strong>薬剤耐性菌（AMR）</strong>の発生リスクを高めるだけ</li>
-</ul>
-<h4>Antimicrobial Stewardship</h4>
-<ul>
-<li>AAFP/AAHA (2022): 予防投与は<strong>切開30〜60分前に開始するごく短期間の投与</strong>。清潔手術では通常不要で、術後の継続投与はまれにしか必要ない</li>
-<li>AAFP/AAHA (2022): 抗菌薬の投与は<strong>適切な無菌手技の代わりにはならない</strong></li>
-<li>ENOVAT (2025年公表): 汚染手術を除き<strong>術後の予防投与は行わない</strong>ことを推奨（避妊・去勢は周術期の予防投与も非推奨）。周術期投与の最終投与は術後24時間以内</li>
-</ul>
-<div class="warning-box">
-<h4>⚠️ 「感染成立」は別の話</h4>
-<p>すでに感染が成立している場合（膿汁あり、全身性炎症反応あり）は<strong>「予防投与」ではなく「治療」</strong>であり、感受性試験に基づく適切な期間の投与が必要。予防と治療は明確に区別すること。
-                        </p>
-</div>
-</div>
+<div class="accordion-body premium-content"></div>
 <div class="premium-lock"><span class="lock-icon">🔒</span>この先の詳細解説は <a href="https://note.com/pawmedical_jp" target="_blank" rel="noopener">PawMedicalのNote</a> で発信しています</div>
 </div>
 </div>
 <!-- アコーディオン: 飼い主説明 -->
 <div id="owner-tips"><div class="accordion"><button class="accordion-trigger"><span class="trigger-left"><span class="trigger-icon">🗣️</span><span>飼い主への説明ガイド</span></span><span class="chevron">▼</span></button>
 <div class="accordion-content">
-<div class="accordion-body premium-content">
-<div class="owner-tip" style="margin-top:0;">
-<h4>「手術後の抗生剤はもらえないんですか？」</h4>
-<div class="speech-bubble">
-                            ご安心ください。手術中に、最も効果的なタイミングで点滴から抗菌薬を投与しています。最新のガイドラインでは、<strong>手術が無事に終わった後の長期投与は、感染予防にはつながらず、むしろ薬剤耐性菌のリスクや副作用（下痢など）が増える</strong>ことが分かっています。今回の手術はきれいに終わりましたので、追加の抗生剤は不要です。
-                        </div>
-</div>
-<div class="owner-tip">
-<h4>「でも、傷口が化膿しないか心配です」</h4>
-<div class="speech-bubble">
-                            お気持ちはとてもよく分かります。傷の感染を防ぐ最も大切なことは、手術中の無菌操作と、<strong>術後はエリザベスカラーで傷を舐めさせないこと</strong>です。抜糸まで傷口の状態を定期的に確認いただき、赤みや腫れ、分泌物が出てきたらすぐにご連絡ください。
-                        </div>
-</div>
-</div>
+<div class="accordion-body premium-content"></div>
 <div class="premium-lock"><span class="lock-icon">🔒</span>この先の詳細解説は <a href="https://note.com/pawmedical_jp" target="_blank" rel="noopener">PawMedicalのNote</a> で発信しています</div>
 </div>
 </div></div>

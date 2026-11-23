@@ -46,80 +46,13 @@
 <div class="free-content" id="rate-table">
 <div class="card" style="margin-top:var(--space-md);">
 <h3 style="font-size:0.95rem;margin-bottom:8px;">🗺️ 術中輸液速度 ─ 旧来 vs 最新推奨</h3>
-<table class="comparison-table" style="margin:0;">
-<thead>
-<tr>
-<th>項目</th>
-<th>❌ 旧来（2013年以前）</th>
-<th>✅ 2024 AAHA推奨</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>犬 術中速度</strong></td>
-<td>10 mL/kg/hr</td>
-<td><strong>5 mL/kg/hr</strong></td>
-</tr>
-<tr>
-<td><strong>猫 術中速度</strong></td>
-<td>10 mL/kg/hr</td>
-<td><strong>3-5 mL/kg/hr</strong></td>
-</tr>
-<tr>
-<td><strong>輸液剤</strong></td>
-<td>生理食塩水も可</td>
-<td><strong>平衡晶質液</strong>（乳酸リンゲル・酢酸リンゲル）</td>
-</tr>
-<tr>
-<td><strong>低血圧への対応</strong></td>
-<td>「輸液を全開にする」</td>
-<td><strong>少量ボーラス→昇圧薬</strong>の段階的対応</td>
-</tr>
-<tr>
-<td><strong>術後輸液</strong></td>
-<td>とりあえず維持量で継続</td>
-<td><strong>飲水・摂食できれば不要</strong></td>
-</tr>
-</tbody>
-</table>
-<p style="font-size:0.78rem;color:var(--color-text-muted);margin-top:8px;">
-                    ※心疾患・腎疾患のある患者ではさらに低速からの開始が必要。「輸液は薬剤である」という認識で個別に処方する。
-                </p>
+<div class="premium-lock" style="display:block;"><span class="lock-icon">🔒</span>この先の詳細解説は <a href="https://note.com/pawmedical_jp" target="_blank" rel="noopener">PawMedicalのNote</a> で発信しています</div>
 </div>
 </div>
 <div class="free-content">
 <div class="card" style="margin-top:var(--space-md);">
 <h3 style="font-size:0.95rem;margin-bottom:8px;">⚡ 術前チェックリスト（輸液関連）</h3>
-<table class="comparison-table" style="margin:0;">
-<thead>
-<tr>
-<th>項目</th>
-<th>確認内容</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>脱水の評価</strong></td>
-<td>脱水がある場合は<strong>麻酔前24時間以内に80%を補正</strong>（可能であれば）</td>
-</tr>
-<tr>
-<td><strong>心機能</strong></td>
-<td>心雑音の有無、猫ではHCMの潜在リスクを考慮</td>
-</tr>
-<tr>
-<td><strong>腎機能</strong></td>
-<td>BUN/Cre、SDMA。腎機能障害があれば輸液速度をさらに減量</td>
-</tr>
-<tr>
-<td><strong>飲水の制限</strong></td>
-<td>2024 AAHA: <strong>麻酔前の絶水は推奨されない</strong>（ほとんどの患者で）</td>
-</tr>
-<tr>
-<td><strong>IV留置</strong></td>
-<td><strong>全身麻酔を受ける全例にIVカテーテルを留置</strong></td>
-</tr>
-</tbody>
-</table>
+<div class="premium-lock" style="display:block;"><span class="lock-icon">🔒</span>この先の詳細解説は <a href="https://note.com/pawmedical_jp" target="_blank" rel="noopener">PawMedicalのNote</a> で発信しています</div>
 </div>
 </div>
 <hr class="section-divider"/>
@@ -130,134 +63,25 @@
 </div>
 <div class="accordion"><button class="accordion-trigger"><span class="trigger-left"><span class="trigger-icon">📉</span><span>術中低血圧への対応 ─ 「輸液全開」はもうやめよう</span></span><span class="chevron">▼</span></button>
 <div class="accordion-content">
-<div class="accordion-body premium-content">
-<div class="key-findings" style="margin-top:0;">
-<h4>低血圧の段階的対応（Goal-Directed Approach）</h4>
-<!-- 個別生成図表 -->
-<div class="mermaid-wrapper"><pre class="mermaid">
-graph TD
-    A["開始: MAP ＜ 60mmHg または収縮期血圧 ＜ 80mmHg"] --> B{"Step 1: 麻酔深度の確認"}
-    B --> C["吸入麻酔薬 25-50%減量 + オピオイドCRI増量"]
-    C --> D{"血圧改善?"}
-    D -->|"Yes"| E["モニタリング継続"]
-    D -->|"No"| F{"Step 2: 輸液ボーラス (Fluid Responsiveness評価)"}
-    F --> G["犬: 5-10mL/kg / 猫: 1-3mL/kg (短時間投与, 5-10分で評価)"]
-    G --> H{"血圧改善? (Fluid Responder?)"}
-    H -->|"Yes"| E
-    H -->|"No (Fluid Refractory)"| I{"Step 3: 昇圧薬の選択と投与"}
-    I --> J["エフェドリン / ドパミンCRI / ドブタミンCRI / ノルエピネフリンCRI"]
-    J --> K["継続的なモニタリングと調整"]
-</pre></div>
-<ul>
-<li><strong>MAP &lt; 60mmHg</strong>（または収縮期血圧 &lt; 80mmHg）が介入のトリガー</li>
-<li><strong>Step 1: 麻酔深度の確認</strong>
-<ul>
-<li>吸入麻酔薬の濃度を25-50%減量（最も一般的な原因は「深すぎる麻酔」）</li>
-<li>同時にオピオイドCRIを増量して鎮痛を維持</li>
-</ul>
-</li>
-<li><strong>Step 2: 輸液ボーラス（Fluid Responsiveness の評価）</strong>
-<ul>
-<li>犬・猫とも <strong>5 mL/kg を10分</strong>で投与し、血圧の反応を評価（2024 AAHA）。猫や心疾患の患者では過剰輸液の徴候に注意する</li>
-</ul>
-</li>
-<li><strong>Step 3: 昇圧薬（Vasopressor）への移行</strong>
-<ul>
-<li>ボーラスに反応しない = <strong>Fluid Refractory</strong>。漫然と輸液を続けてはいけない</li>
-<li>エフェドリン: 0.05-0.2mg/kg IV（即効性）</li>
-<li>ドパミンCRI: 2-10μg/kg/min</li>
-<li>ドブタミンCRI: 2-10μg/kg/min（心筋収縮力↑が必要な場合）</li>
-<li>ノルエピネフリンCRI: 0.1-1μg/kg/min（重度の血管拡張性低血圧）</li>
-</ul>
-</li>
-</ul>
-</div>
-<div class="warning-box">
-<h4>「とりあえず全開」の害</h4>
-<ul>
-<li>輸液を全開にしても低血圧が改善しない場合、原因は<strong>血管拡張（吸入麻酔薬の過深麻酔）</strong>であって「循環血液量不足」ではない可能性が高い</li>
-<li>不要な大量輸液 → <strong>グリコカリックスの損傷</strong> → 血管透過性↑ → 組織浮腫の悪循環</li>
-<li>特に心疾患の患者では<strong>10mL/kg/hrで30分流すだけで肺水腫</strong>を起こすリスクがある</li>
-</ul>
-</div>
-</div>
+<div class="accordion-body premium-content"></div>
 <div class="premium-lock"><span class="lock-icon">🔒</span>この先の詳細解説は <a href="https://note.com/pawmedical_jp" target="_blank" rel="noopener">PawMedicalのNote</a> で発信しています</div>
 </div>
 </div>
 <div class="accordion"><button class="accordion-trigger"><span class="trigger-left"><span class="trigger-icon">🚨</span><span>過剰輸液の早期発見 ─ Chemosisを見逃すな</span></span><span class="chevron">▼</span></button>
 <div class="accordion-content">
-<div class="accordion-body premium-content">
-<div class="key-findings" style="margin-top:0;">
-<h4>過剰輸液（Fluid Overload）の徴候</h4>
-<ul>
-<li><strong>結膜浮腫（Chemosis）</strong>:
-                                眼球結膜のゼリー様腫脹。<strong>術中に最も早く気づける過剰輸液のサイン</strong>。麻酔中は定期的に眼を確認する習慣をつける</li>
-<li><strong>漿液性鼻汁</strong>: 鼻からの水っぽい分泌物 → 肺水腫の初期徴候</li>
-<li><strong>呼吸数の増加</strong>: SpO2低下、呼吸パターンの変化</li>
-<li><strong>体重増加</strong>: 術前後の体重測定が重要。<strong>体重増加 &gt; 10%は過剰輸液</strong>を強く示唆</li>
-<li><strong>希釈性凝固障害</strong>: 大量輸液による凝固因子の希釈 → 術創からの持続的出血</li>
-</ul>
-</div>
-<div class="clinical-tip">
-<h4>💡 高リスク群の管理</h4>
-<ul>
-<li><strong>猫</strong>: 循環血液量が犬より少ない（約55-60mL/kg vs 犬80-90mL/kg）。3mL/kg/hrから開始が安全</li>
-<li><strong>MMVD（僧帽弁閉鎖不全症）の犬</strong>: 容量負荷 → 逆流増悪 → 肺水腫。<strong>3mL/kg/hrから</strong>慎重に
-                            </li>
-<li><strong>CKD/AKI</strong>: 排泄能力の低下 → 体液過剰に陥りやすい。尿量モニタリング必須</li>
-<li><strong>低アルブミン血症</strong>: 膠質浸透圧↓ → 輸液が血管外へ漏出しやすい → 浮腫リスク↑</li>
-</ul>
-</div>
-</div>
+<div class="accordion-body premium-content"></div>
 <div class="premium-lock"><span class="lock-icon">🔒</span>この先の詳細解説は <a href="https://note.com/pawmedical_jp" target="_blank" rel="noopener">PawMedicalのNote</a> で発信しています</div>
 </div>
 </div>
 <div class="accordion"><button class="accordion-trigger"><span class="trigger-left"><span class="trigger-icon">🏥</span><span>術後の輸液管理 ─ 「とりあえず繋ぐ」を卒業する</span></span><span class="chevron">▼</span></button>
 <div class="accordion-content">
-<div class="accordion-body premium-content">
-<div class="key-findings" style="margin-top:0;">
-<h4>術後輸液の判断基準</h4>
-<ul>
-<li><strong>待機手術（避妊・去勢・歯科など）で術後すぐに飲水・摂食が可能な場合</strong>:
-                                術後のルーチンIV輸液は<strong>必須ではない</strong>。早期の経口摂取を奨励する</li>
-<li><strong>高齢猫や術後の経口摂取が見込めない患者</strong>: 皮下輸液（SQ）を検討</li>
-<li><strong>術後に継続的な輸液が必要な場合</strong>:
-                                <ul>
-<li>脱水量 + 維持量 + 進行中の喪失（嘔吐・下痢・ドレナージなど）を個別に計算して処方</li>
-<li>「とりあえず維持量で流す」のではなく、<strong>明確な目標と中止基準</strong>を設定する</li>
-</ul>
-</li>
-</ul>
-</div>
-<div class="clinical-tip">
-<h4>💡 術後モニタリングのポイント</h4>
-<ul>
-<li><strong>体重測定</strong>: 術前体重と比較。<strong>6-12時間ごとにチェック</strong>して過剰輸液を早期発見</li>
-<li><strong>呼吸数</strong>: 特に猫は術後も2-4時間ごとに呼吸数を確認</li>
-<li><strong>尿量</strong>: 目標 1-2mL/kg/hr。留置カテーテルがあれば定量評価</li>
-<li><strong>中止のタイミング</strong>: 飲水ができ、脱水がなく、進行中の喪失がなければ → <strong>速やかに中止</strong></li>
-</ul>
-</div>
-</div>
+<div class="accordion-body premium-content"></div>
 <div class="premium-lock"><span class="lock-icon">🔒</span>この先の詳細解説は <a href="https://note.com/pawmedical_jp" target="_blank" rel="noopener">PawMedicalのNote</a> で発信しています</div>
 </div>
 </div>
 <div id="owner-tips"><div class="accordion"><button class="accordion-trigger"><span class="trigger-left"><span class="trigger-icon">🗣️</span><span>飼い主への説明ガイド</span></span><span class="chevron">▼</span></button>
 <div class="accordion-content">
-<div class="accordion-body premium-content">
-<div class="owner-tip" style="margin-top:0;">
-<h4>「手術中ずっと点滴してるの？」</h4>
-<div class="speech-bubble">
-                            はい、手術中は体の水分バランスを保つために少量ずつ点滴を流しています。ただし、以前と違って必要最小限の量で管理しています。お薬と同じで、多すぎても体に負担がかかるので、血圧や心拍を見ながらこまめに量を調整しています。
-                        </div>
-</div>
-<div class="owner-tip">
-<h4>「術後も点滴は続けるの？」</h4>
-<div class="speech-bubble">
-                            手術後すぐに自分でお水を飲めるようになれば、点滴は必要ありません。〇〇ちゃんの状態を見ながら判断しますが、元気な子の避妊手術などでは、術後の点滴なしで早めにお水やご飯を再開する方がむしろ良い場合もあります。
-                        </div>
-</div>
-</div>
+<div class="accordion-body premium-content"></div>
 <div class="premium-lock"><span class="lock-icon">🔒</span>この先の詳細解説は <a href="https://note.com/pawmedical_jp" target="_blank" rel="noopener">PawMedicalのNote</a> で発信しています</div>
 </div>
 </div></div>
